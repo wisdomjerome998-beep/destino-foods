@@ -1,37 +1,10 @@
 import { Heart, ShoppingCart, Star } from "lucide-react";
-
-const foods = [
-  {
-    name: "Classic Cheeseburger",
-    category: "Fast Food",
-    price: 6500,
-    rating: 4.8,
-    image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800",
-  },
-  {
-    name: "Jollof Rice & Chicken",
-    category: "Nigerian Meals",
-    price: 8500,
-    rating: 4.9,
-    image: "https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=800",
-  },
-  {
-    name: "Chocolate Doughnuts",
-    category: "Snacks",
-    price: 3500,
-    rating: 4.7,
-    image: "https://images.unsplash.com/photo-1551024506-0bccd828d307?w=800",
-  },
-  {
-    name: "Chicken Shawarma",
-    category: "Fast Food",
-    price: 7000,
-    rating: 4.8,
-    image: "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=800",
-  },
-];
+import { Link } from "react-router-dom";
+import { foods } from "../data/foods";
+import { useCart } from "../context/useCart";
 
 function PopularFoods() {
+  const { addToCart } = useCart();
   return (
     <section id="menu" className="px-6 md:px-16 py-16">
 
@@ -51,10 +24,10 @@ function PopularFoods() {
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-7">
 
-        {foods.map((food, index) => (
+        {foods.slice(0, 4).map((food) => (
           <div
-            key={index}
-            className="bg-white rounded-[28px] overflow-hidden border border-orange-100 hover:shadow-2xl transition duration-300"
+            key={food.id}
+            className="group bg-white rounded-[28px] overflow-hidden border border-orange-100 shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-2xl"
           >
 
             <div className="relative">
@@ -62,7 +35,7 @@ function PopularFoods() {
               <img
                 src={food.image}
                 alt={food.name}
-                className="w-full h-56 object-cover"
+                className="h-56 w-full object-cover transition duration-500 group-hover:scale-105"
               />
 
               <button className="absolute top-4 right-4 bg-white p-3 rounded-full shadow-md">
@@ -70,7 +43,7 @@ function PopularFoods() {
               </button>
 
               <div className="absolute bottom-4 left-4 bg-white px-3 py-2 rounded-full flex items-center gap-2 text-sm font-bold">
-                <Star size={16} fill="#f59e0b" color="#f59e0b" />
+                <Star size={16} fill="#c59a56" color="#c59a56" />
                 {food.rating}
               </div>
 
@@ -92,17 +65,19 @@ function PopularFoods() {
                   ₦{food.price.toLocaleString()}
                 </p>
 
-                <button className="bg-orange-500 text-white p-3 rounded-xl hover:bg-orange-600 transition">
+                <button onClick={() => addToCart(food)} aria-label={`Add ${food.name} to cart`} className="bg-orange-500 text-white p-3 rounded-xl hover:bg-orange-600 transition">
                   <ShoppingCart size={20} />
                 </button>
 
               </div>
-
             </div>
 
           </div>
         ))}
 
+      </div>
+      <div className="mt-10 text-center">
+        <Link to="/menu" className="inline-flex items-center gap-2 rounded-full border border-orange-200 px-6 py-3 font-bold text-orange-600 transition hover:bg-orange-50">See the full menu <span aria-hidden="true">→</span></Link>
       </div>
 
     </section>

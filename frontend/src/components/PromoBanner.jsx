@@ -1,10 +1,11 @@
 import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 function PromoBanner() {
   return (
-    <section className="px-6 md:px-16 py-16">
+    <section id="about" className="px-6 md:px-16 py-16">
 
-      <div className="bg-[#29251f] text-white rounded-[40px] overflow-hidden grid md:grid-cols-2 items-center">
+      <div className="bg-[#1d3329] text-white rounded-[40px] overflow-hidden grid md:grid-cols-2 items-center">
 
         <div className="p-10 md:p-16">
 
@@ -23,10 +24,10 @@ function PromoBanner() {
             drinks are only a few clicks away.
           </p>
 
-          <button className="mt-8 bg-orange-500 px-7 py-4 rounded-full font-bold flex items-center gap-3 hover:bg-orange-600 transition">
+          <Link to="/menu" className="mt-8 bg-orange-500 px-7 py-4 rounded-full font-bold flex items-center gap-3 hover:bg-orange-600 transition">
             Order now
             <ArrowRight size={20} />
-          </button>
+          </Link>
 
         </div>
 

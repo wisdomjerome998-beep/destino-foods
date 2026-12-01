@@ -1,9 +1,10 @@
 import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { Search, ShoppingCart, Star } from "lucide-react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { foods } from "../data/foods";
-import { useCart } from "../context/CartContext";
+import { useCart } from "../context/useCart";
 
 const categories = [
   "All",
@@ -16,7 +17,11 @@ const categories = [
 ];
 
 function Menu() {
-  const [activeCategory, setActiveCategory] = useState("All");
+  const [searchParams] = useSearchParams();
+  const requestedCategory = searchParams.get("category");
+  const [activeCategory, setActiveCategory] = useState(
+    categories.includes(requestedCategory) ? requestedCategory : "All",
+  );
   const [searchTerm, setSearchTerm] = useState("");
 
   const { addToCart } = useCart();
@@ -36,7 +41,7 @@ function Menu() {
     <>
       <Navbar />
 
-      <section className="px-6 md:px-16 py-16 bg-[#fffaf2]">
+      <section className="px-6 md:px-16 py-16 bg-[#f5f6f1]">
 
         <div className="max-w-3xl mx-auto text-center">
 
@@ -105,7 +110,7 @@ function Menu() {
                 />
 
                 <div className="absolute bottom-4 left-4 bg-white px-3 py-2 rounded-full flex items-center gap-2 text-sm font-bold">
-                  <Star size={16} fill="#f59e0b" color="#f59e0b" />
+                  <Star size={16} fill="#c59a56" color="#c59a56" />
                   {food.rating}
                 </div>
 

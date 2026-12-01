@@ -1,9 +1,19 @@
-import { createContext, useContext, useState } from "react";
-
-const CartContext = createContext();
+import { useEffect, useState } from "react";
+import CartContext from "./cartContextState";
+const CART_KEY = "destino-cart";
 
 export function CartProvider({ children }) {
-  const [cart, setCart] = useState([]);
+  const [cart, setCart] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+    } catch {
+      return [];
+    }
+  });
+
+  useEffect(() => {
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+  }, [cart]);
 
   const addToCart = (food) => {
     setCart((previousCart) => {
@@ -44,6 +54,11 @@ export function CartProvider({ children }) {
     );
   };
 
+  const clearCart = () => {
+    localStorage.setItem(CART_KEY, "[]");
+    setCart([]);
+  };
+
   const cartCount = cart.reduce(
     (total, item) => total + item.quantity,
     0
@@ -61,6 +76,7 @@ export function CartProvider({ children }) {
         addToCart,
         removeFromCart,
         updateQuantity,
+        clearCart,
         cartCount,
         cartTotal,
       }}
@@ -68,8 +84,4 @@ export function CartProvider({ children }) {
       {children}
     </CartContext.Provider>
   );
-}
-
-export function useCart() {
-  return useContext(CartContext);
 }
